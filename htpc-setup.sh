@@ -32,6 +32,11 @@ APT_LIST_GENERAL=" \
     libasound2-plugins \
     avahi-daemon \
     libnss-mdns \
+    bluetooth \
+    bluedevil \
+    libspa-0.2-bluetooth \
+    rfkill \
+    firmware-linux-nonfree \
 "
 
 APT_LIST_KODIDEP=" \
