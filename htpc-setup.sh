@@ -37,6 +37,7 @@ APT_LIST_GENERAL=" \
     libspa-0.2-bluetooth \
     rfkill \
     firmware-linux-nonfree \
+    joystick \
 "
 
 APT_LIST_KODIDEP=" \
