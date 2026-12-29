@@ -44,6 +44,7 @@ APT_LIST_GENERAL=" \
     firmware-linux-nonfree \
     joystick \
     pulseaudio-utils \
+    xpadneo-dkms \
 "
 
 APT_LIST_KODIDEP=" \
