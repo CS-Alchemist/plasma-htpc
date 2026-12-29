@@ -157,15 +157,11 @@ error_handler() {
         rm /tmp/kodios-user
     fi
 
-    if [ -d "$WORKDIR" ]; then
-        rm -rf "$WORKDIR"
-    fi
-
     exit 1
 }
 trap 'error_handler $? $LINENO' ERR
 
-WORKDIR="$HOME/source"
+WORKDIR="$HOME/htpc-sources"
 
 if [ ! -f "/tmp/kodios-user" ]; then
     echo "user=$USER" > /tmp/kodios-user
@@ -222,6 +218,10 @@ echo "JAVA_HOME=$JAVA_HOME" | tee -a /etc/environment > /dev/null
 
 ## Setup Libbluray
 echo -e "\033[32mSetup libbluray ...\033[0m"
+if [ -d "$WORKDIR/libbluray" ]; then
+    rm -rf $WORKDIR/libbluray
+fi
+
 git clone ${GITURL_LIBBLURAY} -b ${GITBRANCH_LIBBLURAY}
 cd "$WORKDIR"/libbluray
 mkdir build && cd build
@@ -235,6 +235,14 @@ echo "LIBBLURAY_CP=$LIBBLURAY_CP" | sudo tee -a /etc/environment > /dev/null
 
 ## Setup Kodi
 echo -e "\033[32mSetup KODI ...\033[0m"
+if [ -d "$WORKDIR/kodi" ]; then
+    rm -rf $WORKDIR/kodi
+fi
+
+if [ -d "$WORKDIR/kodi-build" ]; then
+    rm -rf $WORKDIR/kodi-build
+fi
+
 git clone ${GITURL_KODI} -b ${GITBRANCH_KODI} kodi
 mkdir "$WORKDIR/kodi-build"
 cd "$WORKDIR/kodi-build"
@@ -252,9 +260,5 @@ cd "$HOME"
 echo -e "\033[32mSetup SteamLink ...\033[0m"
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak install -y flathub com.valvesoftware.SteamLink
-
-# CleanUP
-echo -e "\033[32mCleanUP ...\033[0m"
-rm -rf "$WORKDIR"
 
 set +e
