@@ -131,6 +131,7 @@ APT_LIST_KODIDEP=" \
     libglu1-mesa-dev \
     libdrm-dev \
     libva-dev \
+    intel-media-va-driver \
     libvdpau-dev \
     libxkbcommon-dev \
     waylandpp-dev \
