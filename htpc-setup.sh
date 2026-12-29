@@ -9,6 +9,11 @@
 # GIT-Repos
 GITURL_KODI="https://github.com/xbmc/xbmc.git"
 GITBRANCH_KODI="Piers"
+KODI_BINARY_ADDONS=" \
+    peripheral.joystick \
+    pvr.iptvsimple \
+    vfs.libarchive \
+"
 
 GITURL_LIBBLURAY="https://code.videolan.org/videolan/libbluray.git"
 GITBRANCH_LIBBLURAY="1.5.2"
@@ -83,6 +88,7 @@ APT_LIST_KODIDEP=" \
     libcrossguid-dev \
     \
     libass-dev \
+    libarchive-dev \
     libbz2-dev \
     libcdio-dev \
     libcdio++-dev \
@@ -253,6 +259,22 @@ cmake ../kodi -DCMAKE_INSTALL_PREFIX=/usr/local \
                 -DENABLE_INTERNAL_DAV1D=ON
 cmake --build . -- -j"$(getconf _NPROCESSORS_ONLN)"
 make install
+cd "$WORKDIR"
+
+## Setup Kodi Binary-Addons
+echo -e "\033[32mSetup KODI Binary-Addons ...\033[0m"
+if [ -d "$WORKDIR/kodi-build-addon" ]; then
+    rm -rf $WORKDIR/kodi-build-addon
+fi
+
+mkdir "$WORKDIR/kodi-build-addon"
+cd "$WORKDIR/kodi-build-addon"
+cmake "../kodi/cmake/addons" \
+  -DCMAKE_PREFIX_PATH=/usr/local \
+  -DCMAKE_INSTALL_PREFIX=/usr/local \
+  -DADDONS_TO_BUILD="${KODI_BINARY_ADDONS}"
+cmake --build . -- -j"$(getconf _NPROCESSORS_ONLN)"
+cmake --install .
 
 cd "$HOME"
 
