@@ -38,6 +38,7 @@ APT_LIST_GENERAL=" \
     rfkill \
     firmware-linux-nonfree \
     joystick \
+    pulseaudio-utils \
 "
 
 APT_LIST_KODIDEP=" \
